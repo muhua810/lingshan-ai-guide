@@ -1,0 +1,137 @@
+<!--
+  景区导览页面
+-->
+<view class="map-container">
+  <!-- 地图区域 -->
+  <map
+    id="scenicMap"
+    class="scenic-map"
+    longitude="{{mapCenter.longitude}}"
+    latitude="{{mapCenter.latitude}}"
+    scale="{{mapScale}}"
+    markers="{{markers}}"
+    polyline="{{polyline}}"
+    show-location
+    bindmarkertap="onMarkerTap"
+    bindregionchange="onMapMove"
+  ></map>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-container">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input"
+        placeholder="搜索景点..."
+        value="{{searchText}}"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+    </view>
+    <view class="search-btn" bindtap="onSearch">
+      <text>搜索</text>
+    </view>
+  </view>
+
+  <!-- 路线推荐面板 -->
+  <view class="route-panel" wx:if="{{showRoutePanel}}">
+    <view class="panel-header">
+      <text class="panel-title">推荐路线</text>
+      <text class="panel-close" bindtap="closeRoutePanel">✕</text>
+    </view>
+
+    <scroll-view scroll-y class="route-list">
+      <view
+        class="route-card {{selectedRoute === item.id ? 'selected' : ''}}"
+        wx:for="{{routes}}"
+        wx:key="id"
+        bindtap="selectRoute"
+        data-id="{{item.id}}"
+      >
+        <view class="route-header">
+          <text class="route-name">{{item.name}}</text>
+          <text class="route-duration">{{item.duration}}小时</text>
+        </view>
+        <text class="route-desc">{{item.description}}</text>
+        <view class="route-tags">
+          <text class="route-tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+        </view>
+        <view class="route-attractions">
+          <text class="attraction-item" wx:for="{{item.attractions}}" wx:key="*this" wx:for-item="attraction">
+            {{attraction}}
+          </text>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="route-actions">
+      <button class="btn-primary" bindtap="startNavigation">开始导航</button>
+    </view>
+  </view>
+
+  <!-- 景点详情面板 -->
+  <view class="attraction-panel" wx:if="{{showAttractionPanel}}">
+    <view class="panel-header">
+      <text class="panel-title">{{selectedAttraction.name}}</text>
+      <text class="panel-close" bindtap="closeAttractionPanel">✕</text>
+    </view>
+
+    <scroll-view scroll-y class="attraction-detail">
+      <image class="attraction-image" src="{{selectedAttraction.image}}" mode="aspectFill"></image>
+
+      <view class="attraction-info">
+        <view class="attraction-meta">
+          <text class="attraction-category">{{selectedAttraction.category}}</text>
+          <text class="attraction-rating">⭐ {{selectedAttraction.rating}}</text>
+        </view>
+
+        <text class="attraction-description">{{selectedAttraction.description}}</text>
+
+        <view class="attraction-highlights">
+          <text class="highlights-title">游玩亮点</text>
+          <view class="highlights-list">
+            <text class="highlight-item" wx:for="{{selectedAttraction.highlights}}" wx:key="*this">
+              • {{item}}
+            </text>
+          </view>
+        </view>
+
+        <view class="attraction-info-row">
+          <view class="info-item">
+            <text class="info-label">开放时间</text>
+            <text class="info-value">{{selectedAttraction.openingHours}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">门票价格</text>
+            <text class="info-value">¥{{selectedAttraction.ticketPrice}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">建议时长</text>
+            <text class="info-value">{{selectedAttraction.visitDuration}}小时</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="attraction-actions">
+      <button class="btn-secondary" bindtap="askAboutAttraction">问问小灵</button>
+      <button class="btn-primary" bindtap="navigateToAttraction">导航前往</button>
+    </view>
+  </view>
+
+  <!-- 底部快捷按钮 -->
+  <view class="quick-fab">
+    <view class="fab-btn" bindtap="showRoutes">
+      <text>🗺️</text>
+      <text class="fab-text">路线</text>
+    </view>
+    <view class="fab-btn" bindtap="locateMe">
+      <text>📍</text>
+      <text class="fab-text">定位</text>
+    </view>
+    <view class="fab-btn" bindtap="voiceGuide">
+      <text>🎙️</text>
+      <text class="fab-text">语音</text>
+    </view>
+  </view>
+</view>

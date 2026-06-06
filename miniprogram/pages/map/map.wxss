@@ -1,0 +1,323 @@
+/**
+ * 景区导览页面样式
+ */
+
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+/* 地图 */
+.scenic-map {
+  width: 100%;
+  height: 100%;
+}
+
+/* 搜索栏 */
+.search-bar {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  right: 20rpx;
+  display: flex;
+  align-items: center;
+  z-index: 100;
+}
+
+.search-input-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  padding: 16rpx 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.search-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.search-btn {
+  margin-left: 16rpx;
+  padding: 16rpx 24rpx;
+  background-color: #1a73e8;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.search-btn text {
+  font-size: 28rpx;
+  color: #ffffff;
+}
+
+/* 路线推荐面板 */
+.route-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+  z-index: 200;
+  max-height: 70vh;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 30rpx;
+  border-bottom: 1rpx solid #eeeeee;
+}
+
+.panel-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+.panel-close {
+  font-size: 32rpx;
+  color: #999999;
+  padding: 10rpx;
+}
+
+.route-list {
+  max-height: 50vh;
+  padding: 20rpx;
+}
+
+.route-card {
+  background-color: #f8f9fa;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  margin-bottom: 16rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.route-card.selected {
+  border-color: #1a73e8;
+  background-color: #e8f0fe;
+}
+
+.route-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.route-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+.route-duration {
+  font-size: 24rpx;
+  color: #1a73e8;
+  background-color: #e8f0fe;
+  padding: 6rpx 12rpx;
+  border-radius: 8rpx;
+}
+
+.route-desc {
+  font-size: 24rpx;
+  color: #666666;
+  margin-bottom: 12rpx;
+  line-height: 1.5;
+}
+
+.route-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.route-tag {
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  background-color: #ffffff;
+  color: #1a73e8;
+  border-radius: 8rpx;
+  border: 1rpx solid #1a73e8;
+}
+
+.route-attractions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+
+.attraction-item {
+  font-size: 22rpx;
+  padding: 6rpx 12rpx;
+  background-color: #ffffff;
+  color: #333333;
+  border-radius: 8rpx;
+}
+
+.route-actions {
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+/* 景点详情面板 */
+.attraction-panel {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.1);
+  z-index: 200;
+  max-height: 80vh;
+}
+
+.attraction-detail {
+  max-height: 60vh;
+}
+
+.attraction-image {
+  width: 100%;
+  height: 300rpx;
+}
+
+.attraction-info {
+  padding: 24rpx;
+}
+
+.attraction-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.attraction-category {
+  font-size: 24rpx;
+  padding: 6rpx 16rpx;
+  background-color: #e8f0fe;
+  color: #1a73e8;
+  border-radius: 8rpx;
+}
+
+.attraction-rating {
+  font-size: 24rpx;
+  color: #f9a825;
+}
+
+.attraction-description {
+  font-size: 28rpx;
+  color: #333333;
+  line-height: 1.6;
+  margin-bottom: 24rpx;
+}
+
+.attraction-highlights {
+  margin-bottom: 24rpx;
+}
+
+.highlights-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.highlights-list {
+  padding-left: 20rpx;
+}
+
+.highlight-item {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 1.8;
+  display: block;
+}
+
+.attraction-info-row {
+  display: flex;
+  justify-content: space-between;
+  background-color: #f8f9fa;
+  border-radius: 12rpx;
+  padding: 20rpx;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.info-label {
+  font-size: 22rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.info-value {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #1a1a1a;
+}
+
+.attraction-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}
+
+.attraction-actions .btn-secondary,
+.attraction-actions .btn-primary {
+  flex: 1;
+  margin: 0;
+}
+
+/* 快捷按钮 */
+.quick-fab {
+  position: absolute;
+  right: 20rpx;
+  bottom: 200rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  z-index: 100;
+}
+
+.fab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100rpx;
+  height: 100rpx;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+.fab-btn text:first-child {
+  font-size: 36rpx;
+  margin-bottom: 4rpx;
+}
+
+.fab-text {
+  font-size: 20rpx;
+  color: #333333;
+}

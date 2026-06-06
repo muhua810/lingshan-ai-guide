@@ -1,0 +1,10 @@
+{
+  "name": "lingshan-backend",
+  "build": {
+    "type": "python",
+    "entry": "app/main_simple.py"
+  },
+  "env": {
+    "PORT": "8000"
+  }
+}

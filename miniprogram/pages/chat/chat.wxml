@@ -1,0 +1,168 @@
+<!--
+  对话页面 - 与AI数字人对话
+-->
+<view class="chat-container">
+  <!-- 数字人状态栏 -->
+  <view class="digital-human-status">
+    <view class="status-avatar">
+      <image src="/assets/images/digital-human/avatar.png" class="avatar-image"></image>
+      <view class="status-dot {{isOnline ? 'online' : 'offline'}}"></view>
+    </view>
+    <view class="status-info">
+      <text class="status-name">小灵</text>
+      <text class="status-desc">{{statusText}}</text>
+    </view>
+    <view class="status-actions">
+      <view class="action-btn" bindtap="switchPersonality">
+        <text>🎭</text>
+      </view>
+      <view class="action-btn" bindtap="showSettings">
+        <text>⚙️</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view
+    scroll-y
+    class="message-list"
+    scroll-into-view="{{scrollToMessage}}"
+    scroll-with-animation
+  >
+    <!-- 欢迎消息 -->
+    <view class="message-item assistant fade-in" id="welcome">
+      <view class="message-avatar">
+        <image src="/assets/images/digital-human/avatar.png" class="avatar-image"></image>
+      </view>
+      <view class="message-content">
+        <view class="message-bubble assistant-bubble">
+          <text class="message-text">你好！我是灵山胜境的AI导游小灵 🌟\n\n我可以为你：\n• 讲解景点历史和文化\n• 推荐个性化游览路线\n• 回答各种问题\n• 讲述有趣的故事\n\n有什么想了解的吗？</text>
+        </view>
+        <text class="message-time">{{welcomeTime}}</text>
+      </view>
+    </view>
+
+    <!-- 消息列表 -->
+    <view
+      class="message-item {{item.role}} fade-in"
+      wx:for="{{messages}}"
+      wx:key="id"
+      id="msg-{{item.id}}"
+    >
+      <!-- 助手消息 -->
+      <block wx:if="{{item.role === 'assistant'}}">
+        <view class="message-avatar">
+          <image src="/assets/images/digital-human/avatar.png" class="avatar-image"></image>
+        </view>
+        <view class="message-content">
+          <view class="message-bubble assistant-bubble">
+            <text class="message-text">{{item.content}}</text>
+            <!-- 故事卡片 -->
+            <view class="story-card" wx:if="{{item.story}}" bindtap="viewStory" data-id="{{item.story.id}}">
+              <view class="story-header">
+                <text class="story-title">{{item.story.title}}</text>
+                <text class="story-duration">{{item.story.duration}}分钟</text>
+              </view>
+              <text class="story-preview">{{item.story.preview}}</text>
+            </view>
+            <!-- 推荐卡片 -->
+            <view class="recommendation-card" wx:if="{{item.recommendation}}">
+              <text class="recommendation-title">推荐路线</text>
+              <view class="recommendation-route">
+                <text wx:for="{{item.recommendation.attractions}}" wx:key="id" wx:for-item="attraction" class="route-item">{{attraction.name}}</text>
+              </view>
+            </view>
+          </view>
+          <!-- 语音播放按钮 -->
+          <view class="voice-play-btn" wx:if="{{item.audioUrl}}" bindtap="playVoice" data-url="{{item.audioUrl}}" data-phonemes="{{item.phonemeTimings}}">
+            <text>🔊</text>
+            <text class="voice-duration">{{item.duration}}s</text>
+          </view>
+          <text class="message-time">{{item.time}}</text>
+        </view>
+      </block>
+
+      <!-- 用户消息 -->
+      <block wx:if="{{item.role === 'user'}}">
+        <view class="message-content">
+          <view class="message-bubble user-bubble">
+            <text class="message-text">{{item.content}}</text>
+          </view>
+          <text class="message-time">{{item.time}}</text>
+        </view>
+        <view class="message-avatar">
+          <image src="{{userAvatar}}" class="avatar-image"></image>
+        </view>
+      </block>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="message-item assistant" wx:if="{{isLoading}}">
+      <view class="message-avatar">
+        <image src="/assets/images/digital-human/avatar.png" class="avatar-image"></image>
+      </view>
+      <view class="message-content">
+        <view class="message-bubble assistant-bubble loading-bubble">
+          <view class="loading-dots">
+            <view class="dot"></view>
+            <view class="dot"></view>
+            <view class="dot"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 情感提示 -->
+    <view class="emotion-hint" wx:if="{{emotionHint}}">
+      <text class="emotion-hint-text">{{emotionHint}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- 输入区域 -->
+  <view class="input-area">
+    <!-- 语音输入按钮 -->
+    <view
+      class="voice-btn {{isRecording ? 'recording' : ''}}"
+      bindtouchstart="startRecording"
+      bindtouchend="stopRecording"
+      bindtouchcancel="cancelRecording"
+    >
+      <text class="voice-icon">{{isRecording ? '🎙️' : '🎤'}}</text>
+      <text class="voice-text">{{isRecording ? '松开发送' : '按住说话'}}</text>
+    </view>
+
+    <!-- 文字输入 -->
+    <view class="text-input-container" wx:if="{{inputMode === 'text'}}">
+      <input
+        class="text-input"
+        placeholder="输入你想问的问题..."
+        value="{{inputText}}"
+        bindinput="onInput"
+        bindconfirm="sendMessage"
+        confirm-type="send"
+        focus="{{inputFocus}}"
+      />
+    </view>
+
+    <!-- 切换输入模式 -->
+    <view class="mode-switch" bindtap="switchInputMode">
+      <text>{{inputMode === 'text' ? '🎤' : '⌨️'}}</text>
+    </view>
+
+    <!-- 发送按钮 -->
+    <view class="send-btn" wx:if="{{inputMode === 'text' && inputText}}" bindtap="sendMessage">
+      <text>发送</text>
+    </view>
+  </view>
+
+  <!-- 录音动画 -->
+  <view class="recording-overlay" wx:if="{{isRecording}}">
+    <view class="recording-animation">
+      <view class="recording-wave"></view>
+      <view class="recording-wave"></view>
+      <view class="recording-wave"></view>
+    </view>
+    <text class="recording-text">正在录音...</text>
+    <text class="recording-hint">松开手指发送</text>
+  </view>
+</view>

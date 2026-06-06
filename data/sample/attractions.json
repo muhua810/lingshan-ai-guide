@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "name": "灵山大佛",
+    "category": "佛教文化",
+    "description": "世界最高露天青铜释迦牟尼立像",
+    "latitude": 31.4256,
+    "longitude": 120.0923,
+    "ticket_price": 210,
+    "visit_duration": 1.5
+  },
+  {
+    "id": 2,
+    "name": "灵山梵宫",
+    "category": "艺术建筑",
+    "description": "被誉为'佛教艺术的卢浮宫'",
+    "latitude": 31.4248,
+    "longitude": 120.0935,
+    "ticket_price": 210,
+    "visit_duration": 2.0
+  },
+  {
+    "id": 3,
+    "name": "九龙灌浴",
+    "category": "动态景观",
+    "description": "佛陀诞生的神圣再现",
+    "latitude": 31.4252,
+    "longitude": 120.0918,
+    "ticket_price": 210,
+    "visit_duration": 0.5
+  }
+]

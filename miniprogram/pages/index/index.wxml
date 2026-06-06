@@ -1,0 +1,111 @@
+<!--
+  首页 - 数字人交互主界面
+-->
+<view class="page-container">
+  <!-- 顶部欢迎区域 -->
+  <view class="welcome-section">
+    <view class="welcome-text">
+      <text class="greeting">{{greeting}}</text>
+      <text class="welcome-message">欢迎来到灵山胜境</text>
+    </view>
+    <view class="weather-info" wx:if="{{weather}}">
+      <text class="weather-icon">☀️</text>
+      <text class="weather-text">{{weather}}</text>
+    </view>
+  </view>
+
+  <!-- 数字人展示区域 -->
+  <view class="digital-human-section">
+    <view class="digital-human-container">
+      <!-- Live2D数字人WebView -->
+      <web-view
+        src="/pages/digital-human/index.html"
+        class="digital-human-webview"
+        bindmessage="onDigitalHumanMessage"
+      ></web-view>
+
+      <!-- 情感状态指示器 -->
+      <view class="emotion-indicator">
+        <view class="emotion-dot {{emotionClass}}"></view>
+        <text class="emotion-text">{{emotionText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷功能区域 -->
+  <view class="quick-actions">
+    <view class="action-card" bindtap="startVoiceChat">
+      <view class="action-icon">🎙️</view>
+      <text class="action-text">语音对话</text>
+    </view>
+    <view class="action-card" bindtap="startTextChat">
+      <view class="action-icon">💬</view>
+      <text class="action-text">文字聊天</text>
+    </view>
+    <view class="action-card" bindtap="viewStory">
+      <view class="action-icon">📖</view>
+      <text class="action-text">听故事</text>
+    </view>
+    <view class="action-card" bindtap="viewRecommendation">
+      <view class="action-icon">🗺️</view>
+      <text class="action-text">路线推荐</text>
+    </view>
+  </view>
+
+  <!-- 热门景点推荐 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">热门景点</text>
+      <text class="section-more" bindtap="viewAllAttractions">查看全部</text>
+    </view>
+    <scroll-view scroll-x class="attraction-scroll">
+      <view class="attraction-card" wx:for="{{hotAttractions}}" wx:key="id" bindtap="viewAttraction" data-id="{{item.id}}">
+        <image class="attraction-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="attraction-info">
+          <text class="attraction-name">{{item.name}}</text>
+          <text class="attraction-desc">{{item.description}}</text>
+          <view class="attraction-tags">
+            <text class="tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 最近对话 -->
+  <view class="section" wx:if="{{recentConversations.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">最近对话</text>
+      <text class="section-more" bindtap="viewAllConversations">查看全部</text>
+    </view>
+    <view class="conversation-list">
+      <view class="conversation-item" wx:for="{{recentConversations}}" wx:key="id" bindtap="continueConversation" data-session-id="{{item.sessionId}}">
+        <view class="conversation-preview">
+          <text class="conversation-text">{{item.lastMessage}}</text>
+          <text class="conversation-time">{{item.time}}</text>
+        </view>
+        <view class="conversation-emotion">
+          <view class="emotion-dot-small {{item.emotionClass}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 故事推荐 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">今日故事</text>
+    </view>
+    <view class="story-card" bindtap="viewStory" data-id="{{todayStory.id}}">
+      <view class="story-header">
+        <text class="story-title">{{todayStory.title}}</text>
+        <text class="story-duration">{{todayStory.duration}}分钟</text>
+      </view>
+      <text class="story-preview">{{todayStory.preview}}</text>
+      <view class="story-footer">
+        <text class="story-category">{{todayStory.category}}</text>
+        <text class="story-action">立即收听 ></text>
+      </view>
+    </view>
+  </view>
+</view>
